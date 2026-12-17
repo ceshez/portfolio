@@ -134,7 +134,7 @@ export function Nav() {
                 ))}
               </ul>
             </nav>
-            <div className="shrink-0">
+            <div className="hidden shrink-0 lg:block">
               <LangToggle />
             </div>
           </div>

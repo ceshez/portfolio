@@ -297,14 +297,14 @@ export const timeline: TimelineItem[] = [
     tags: [same("Next.js"), same("TypeScript"), { en: "AI", es: "IA" }],
   },
   {
-    title: { en: "RPM Program", es: "Programa RPM" },
-    place: same("TechSchoolers · Amazon"),
+    title: same("LRPM Tech Schoolers Program"),
+    place: same("Amazon"),
     date: { en: "Oct — Dec 2026", es: "Oct — Dic 2026" },
     text: {
-      en: "I took part in TechSchoolers' RPM program at Amazon.",
-      es: "Participé en el programa RPM de TechSchoolers en Amazon.",
+      en: "Launch Readiness Program Management at Amazon Prime Video. I built a Chrome extension that downloads only correctly named channel image assets, saving about 20 minutes per channel, and an internal tools hub with real-time updates and global search. I also did QA testing for channel launches like LATAM5: I created 114 test accounts and validated the full flow from sign-up through payment to playback.",
+      es: "Launch Readiness Program Management en Amazon Prime Video. Hice una extensión de Chrome que descarga solo las imágenes de canal con el nombre correcto, ahorrando unos 20 minutos por canal, y un repositorio de herramientas internas con actualizaciones en tiempo real y búsqueda global. También hice QA testing para lanzamientos de canales como LATAM5: creé 114 cuentas de prueba y validé el flujo completo, desde el registro y el pago hasta la reproducción.",
     },
-    tags: [{ en: "Program", es: "Programa" }, same("Amazon")],
+    tags: [same("QA Testing"), same("Chrome Extension"), same("React"), same("TypeScript"), same("Supabase")],
   },
   {
     title: { en: "Web Development Technician", es: "Técnico en Desarrollo Web" },
