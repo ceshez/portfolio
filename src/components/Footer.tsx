@@ -47,6 +47,16 @@ export function Footer() {
               <span className="relative">{profile.email}</span>
             </a>
             <ul className="mt-6 space-y-1 font-mono text-xl font-medium">
+              <li>
+                <a
+                  href={profile.cv}
+                  download
+                  className="group inline-flex items-center gap-2 text-white transition-colors hover:text-cyan"
+                >
+                  {t.downloadCv}
+                  <span className="-translate-x-1 text-base opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">↓</span>
+                </a>
+              </li>
               {socials.map((s) => (
                 <li key={s.label}>
                   <a

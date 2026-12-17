@@ -11,6 +11,7 @@ export const profile = {
   role: { en: "Web Developer · Frontend & Full Stack", es: "Desarrollador web · Frontend & Full Stack" },
   location: "Costa Rica",
   email: "carlossanchezher10@gmail.com",
+  cv: "/cv/Carlos_Sanchez_Resume.pdf",
   intro: {
     en: "I build complete web products: polished interfaces, APIs and, lately, tools with AI and blockchain. Right now I'm building Zyphen, an AI automation platform for businesses.",
     es: "Construyo productos web completos: interfaces cuidadas, APIs y, últimamente, herramientas con IA y blockchain. Hoy estoy creando Zyphen, una plataforma de automatización con IA para negocios.",
@@ -36,6 +37,7 @@ export const ui = {
   en: {
     seeWork: "See my work",
     contactMe: "Contact me",
+    downloadCv: "Download CV",
     scrollRing: "scroll · see more · scroll · see more ·",
     scrollLabel: "Scroll to skills",
     whatIDo: "What I do",
@@ -53,8 +55,8 @@ export const ui = {
     code: "Code ↗",
     expKicker: "experience",
     expTitle: "Experience & education",
-    freelance: "Available for freelance projects",
-    pitch1: "Have an exciting project you need help with?",
+    freelance: "Open to remote roles and freelance projects",
+    pitch1: "Hiring, or have a project you need help with?",
     pitch2: "Send me an email or reach out on social media.",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -67,6 +69,7 @@ export const ui = {
   es: {
     seeWork: "Ver mi trabajo",
     contactMe: "Contactarme",
+    downloadCv: "Descargar CV (inglés)",
     scrollRing: "scroll · ver más · scroll · ver más ·",
     scrollLabel: "Bajar a habilidades",
     whatIDo: "Lo que hago",
@@ -84,8 +87,8 @@ export const ui = {
     code: "Código ↗",
     expKicker: "trayectoria",
     expTitle: "Experiencia & educación",
-    freelance: "Disponible para proyectos freelance",
-    pitch1: "¿Tienes un proyecto interesante en el que necesitas ayuda?",
+    freelance: "Disponible para empleos remotos y proyectos freelance",
+    pitch1: "¿Buscas a alguien para tu equipo o tienes un proyecto en el que necesitas ayuda?",
     pitch2: "Escríbeme un correo o contáctame por mis redes.",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -222,7 +225,7 @@ export const projects: Project[] = [
       en: "Infrastructure for the digital transfer of political party bonds, with real-time traceability and auditing for Costa Rica's electoral tribunal (TSE), parties and citizens. Won first place at the Morpho Studio Bootcamp.",
       es: "Infraestructura para el traspaso digital de bonos de partidos políticos, con trazabilidad y auditoría en tiempo real para el TSE, partidos y ciudadanos. Ganó el primer lugar del Morpho Studio Bootcamp.",
     },
-    tech: ["Next.js", "Stellar", "TypeScript"],
+    tech: ["Next.js", "NestJS", "TypeScript", "Stellar", "Soroban", "Supabase"],
     image: { src: "/projects/velar.png", w: 1440, h: 900 },
     shots: [
       { src: "/projects/velar.png", label: same("Landing"), w: 1440, h: 900 },
@@ -230,6 +233,7 @@ export const projects: Project[] = [
     ],
     award: { en: "1st place · Morpho Studio", es: "1er lugar · Morpho Studio" },
     link: "https://velar-web.vercel.app/",
+    repo: "https://github.com/Velar-Bonds/Velar",
   },
   {
     id: "drivxis",
@@ -248,13 +252,13 @@ export const projects: Project[] = [
   {
     id: "genio",
     name: "GENIO",
-    kind: same("ExpoGenio 2025 · No-code"),
+    kind: same("ExpoTec 2025 · No-code"),
     categories: ["Web"],
     description: {
       en: "Drag & drop website builder for entrepreneurs and small businesses in Costa Rica: add sections, change colors and publish without coding.",
       es: "Creador de sitios web drag & drop para emprendedores y pymes de Costa Rica: agregas secciones, cambias colores y publicas sin programar.",
     },
-    tech: ["Next.js", "React", "Prisma", "Puck"],
+    tech: ["Next.js", "React", "Node.js", "PostgreSQL", "Prisma", "Puck"],
     image: { src: "/projects/genio.png", w: 1440, h: 900 },
     link: "https://genio-flame.vercel.app",
     repo: "https://github.com/ceshez/ExpoGenio2025",
@@ -348,11 +352,11 @@ export const timeline: TimelineItem[] = [
   },
   {
     title: same("GENIO"),
-    place: same("ExpoGenio 2025"),
+    place: same("ExpoTec 2025"),
     date: same("2025"),
     text: {
-      en: "I built GENIO, a visual website builder for small businesses in Costa Rica, and presented it at ExpoGenio 2025.",
-      es: "Creé GENIO, un constructor visual de sitios web para pymes de Costa Rica, y lo presenté en ExpoGenio 2025.",
+      en: "I led the team that built GENIO, a visual website builder for small businesses in Costa Rica, and presented it at ExpoTec 2025, where it placed fourth.",
+      es: "Lideré el equipo que creó GENIO, un constructor visual de sitios web para pymes de Costa Rica, y lo presenté en ExpoTec 2025, donde quedó en cuarto lugar.",
     },
     tags: [same("Next.js"), same("No-code")],
   },
