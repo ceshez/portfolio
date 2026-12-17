@@ -107,9 +107,6 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/[0.06] px-6 py-6 text-center font-mono text-xs text-white/40">
-        © 2026. Hecho con pasión por {profile.fullName}. Todos los derechos reservados.
-      </div>
     </footer>
   );
 }
