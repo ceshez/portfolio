@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, tipos y build
+    name: Lint y build (incluye tipos)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,5 +23,4 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
       - run: npm run build
