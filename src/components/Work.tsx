@@ -109,7 +109,7 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
             sizes={p.wide ? "(min-width: 768px) 1100px, 100vw" : "(min-width: 768px) 560px, 100vw"}
             className={`absolute inset-0 h-full w-full object-cover ${
               scrolls
-                ? "object-[50%_0%] transition-[object-position] duration-[1200ms] ease-linear group-hover:object-[50%_100%] group-hover:duration-[40000ms]"
+                ? "object-[50%_0%] transition-[object-position] duration-[1200ms] ease-linear group-hover:object-[50%_100%] group-hover:duration-[20000ms]"
                 : "object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             }`}
           />
