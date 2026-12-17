@@ -297,6 +297,16 @@ export const timeline: TimelineItem[] = [
     tags: [same("Next.js"), same("TypeScript"), { en: "AI", es: "IA" }],
   },
   {
+    title: { en: "Bachelor's Degree in Data Science", es: "Bachillerato en Ciencia de Datos" },
+    place: same("LEAD University"),
+    date: { en: "Enrolled · Dec 2026", es: "Matriculado · Dic 2026" },
+    text: {
+      en: "I enrolled in a Bachelor's Degree in Data Science to go deeper into data, databases and AI.",
+      es: "Me matriculé en el bachillerato en Ciencia de Datos para profundizar en datos, bases de datos e IA.",
+    },
+    tags: [{ en: "Education", es: "Educación" }, { en: "Data Science", es: "Ciencia de Datos" }],
+  },
+  {
     title: same("LRPM Tech Schoolers Program"),
     place: same("Amazon"),
     date: { en: "Oct — Dec 2026", es: "Oct — Dic 2026" },
