@@ -347,16 +347,6 @@ export const timeline: TimelineItem[] = [
     },
   },
   {
-    title: same("Hackathons & bootcamps"),
-    place: { en: "Stellar ecosystem", es: "Ecosistema Stellar" },
-    date: same("2026"),
-    text: {
-      en: "Throughout 2026 I took part in several hackathons and bootcamps, building products as a team on tight deadlines, like La Vaca and Velar.",
-      es: "Durante todo 2026 participé en varias hackathons y bootcamps construyendo productos en equipo y en poco tiempo, como La Vaca y Velar.",
-    },
-    tags: [same("Web3"), { en: "Teamwork", es: "Trabajo en equipo" }],
-  },
-  {
     title: same("GENIO"),
     place: same("ExpoGenio 2025"),
     date: same("2025"),
