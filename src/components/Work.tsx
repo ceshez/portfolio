@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { GenioPoster } from "@/components/GenioPoster";
+import { Trophy } from "@/components/Trophy";
 import { useCallback, useRef, useState } from "react";
 import { ProjectModal } from "@/components/ProjectModal";
 import { Reveal } from "@/components/Reveal";
@@ -96,6 +98,9 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
       className="group block w-full overflow-hidden rounded-sm bg-ink-2 text-left outline-none ring-cyan/60 transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] focus-visible:ring-2"
     >
       <div className={`relative overflow-hidden ${p.wide ? "aspect-[16/10] md:aspect-[21/9]" : "aspect-[16/10]"}`}>
+        {p.id === "genio" ? (
+          <GenioPoster />
+        ) : (
           <Image
             src={p.image.src}
             alt={p.name}
@@ -104,14 +109,16 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
             sizes={p.wide ? "(min-width: 768px) 1100px, 100vw" : "(min-width: 768px) 560px, 100vw"}
             className={`absolute inset-0 h-full w-full object-cover ${
               scrolls
-                ? "object-[50%_0%] transition-[object-position] duration-[7000ms] ease-in-out group-hover:object-[50%_100%]"
+                ? "object-[50%_0%] transition-[object-position] duration-[1200ms] ease-linear group-hover:object-[50%_100%] group-hover:duration-[40000ms]"
                 : "object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             }`}
           />
+        )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         {p.award && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/75 px-3 py-1 font-mono text-[11px] text-amber backdrop-blur">
-            🏆 {p.award}
+            <Trophy className="h-3.5 w-3.5" />
+            {p.award}
           </span>
         )}
         {p.status && (

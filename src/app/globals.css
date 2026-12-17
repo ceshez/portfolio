@@ -227,3 +227,14 @@ body {
   .cube, .float, .orb, .blink, .btn-shine::after, .marquee-track, .spin-slow, .scroll-arrow, .typing-caret::after { animation: none; }
   .draw path { stroke-dashoffset: 0; }
 }
+
+/* Detalles flotantes del footer */
+.float-dot { animation: float-y 5s ease-in-out infinite; }
+.float-ring { animation: float-y 7s ease-in-out infinite reverse; }
+@keyframes float-y {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-10px, 14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-dot, .float-ring { animation: none; }
+}

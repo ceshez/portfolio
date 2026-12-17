@@ -6,8 +6,8 @@ import { nav, profile } from "@/lib/data";
 function Logo() {
   return (
     <a href="#inicio" className="font-mono text-xl font-medium tracking-tight text-cyan">
-      {profile.logo}
-      <span className="text-white">.dev</span>
+      {profile.name.split(" ")[0]}
+      <span className="text-white"> {profile.name.split(" ").slice(1).join(" ")}</span>
       <span className="blink text-violet">_</span>
     </a>
   );

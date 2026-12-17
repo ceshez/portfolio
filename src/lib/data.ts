@@ -3,7 +3,6 @@
 export const profile = {
   name: "Carlos Sánchez",
   fullName: "Carlos Sánchez Hernández",
-  logo: "carlos",
   role: "Desarrollador web · Frontend & Full Stack",
   location: "Costa Rica",
   email: "carlossanchezher10@gmail.com",

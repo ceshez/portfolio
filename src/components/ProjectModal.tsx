@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Trophy } from "@/components/Trophy";
 import { useEffect, useState } from "react";
 import type { Project } from "@/lib/data";
 
@@ -66,7 +67,8 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           <h3 className="mt-2 text-3xl font-semibold text-white">{project.name}</h3>
           {project.award && (
             <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-[11px] text-amber">
-              🏆 {project.award}
+              <Trophy className="h-3.5 w-3.5" />
+              {project.award}
             </span>
           )}
           {project.status && (

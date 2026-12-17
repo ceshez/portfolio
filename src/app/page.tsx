@@ -1,12 +1,14 @@
 import { BackToTop } from "@/components/BackToTop";
 import { Effects } from "@/components/Effects";
 import { Expertise } from "@/components/Expertise";
+import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
+import { Trophy } from "@/components/Trophy";
 import { Work } from "@/components/Work";
-import { profile, socials, timeline } from "@/lib/data";
+import { timeline } from "@/lib/data";
 
 function SectionTitle({ kicker, title }: { kicker: string; title: string }) {
   return (
@@ -48,7 +50,7 @@ export default function Home() {
                   {t.date}
                 </p>
                 <h3 className="text-2xl font-semibold text-white">
-                  {t.highlight && <span className="mr-2">🏆</span>}
+                  {t.highlight && <Trophy className="mr-2 inline h-6 w-6 -translate-y-0.5 text-amber" />}
                   {t.title}{" "}
                   <span className={t.highlight ? "text-amber" : "text-cyan"}>@ {t.place}</span>
                 </h3>
@@ -78,40 +80,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Contacto + footer, como la referencia */}
-      <footer id="contacto" className="relative scroll-mt-0 overflow-hidden bg-[#111013] px-6 pb-24 pt-32 text-center sm:pb-10">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-purple/20 blur-[120px]" />
-        <Reveal>
-          <h2 className="mx-auto max-w-2xl text-[clamp(2rem,5vw,3.2rem)] font-semibold leading-tight tracking-tight text-white">
-            Disponible para proyectos freelance
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl font-mono text-[15px] font-medium leading-relaxed text-white">
-            ¿Tienes un proyecto interesante en el que necesitas ayuda?
-            <br />
-            Escríbeme un correo o contáctame por mis redes.
-          </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="group relative mt-14 inline-block font-mono text-[clamp(1rem,3vw,1.5rem)] font-medium text-white"
-          >
-            <span className="relative z-10">{profile.email}</span>
-            <span className="absolute inset-x-0 bottom-0.5 -z-0 h-[6px] bg-purple transition-all duration-300 group-hover:h-full" />
-          </a>
-          <ul className="mt-10 space-y-3 font-mono text-lg font-medium">
-            {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 text-white transition-colors hover:text-cyan">
-                  {s.label}
-                  <span className="translate-x-[-4px] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-        <p className="mt-24 font-mono text-xs text-white/35">
-          © 2026. Hecho con pasión por {profile.fullName} · {profile.location}
-        </p>
-      </footer>
+      <Footer />
       <BackToTop />
     </>
   );
