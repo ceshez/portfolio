@@ -96,6 +96,7 @@ export function Expertise() {
           {[...stack, ...stack].map((s, i) => (
             <li
               key={i}
+              aria-hidden={i >= stack.length || undefined}
               className="whitespace-nowrap rounded-md border border-white/10 px-4 py-2 font-mono text-xs text-white/60 transition hover:border-violet hover:text-violet"
             >
               {s}

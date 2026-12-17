@@ -138,6 +138,13 @@ export function Hero() {
           >
             {t.contactMe}
           </a>
+          <a
+            href={profile.cv}
+            download
+            className="rounded-md border border-white/20 px-6 py-3 text-white transition hover:border-cyan hover:text-cyan"
+          >
+            {t.downloadCv} ↓
+          </a>
         </div>
       </div>
 

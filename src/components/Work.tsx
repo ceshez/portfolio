@@ -37,7 +37,7 @@ export function Work() {
             <h2 className="text-[clamp(4rem,10vw,7.5rem)] font-semibold leading-[0.95] tracking-tight text-white">
               <span className="mask-title block">
                 <span key={lang}>{t.myWork[0]}</span>
-              </span>
+              </span>{" "}
               <span className="mask-title block">
                 <span key={lang} style={{ transitionDelay: "120ms" }}>{t.myWork[1]}</span>
               </span>
