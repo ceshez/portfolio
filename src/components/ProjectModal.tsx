@@ -38,7 +38,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
       aria-label={project.name}
     >
       <div
-        className="modal-in relative flex max-h-[94svh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-ink-2 sm:rounded-2xl lg:flex-row"
+        className="modal-in relative flex max-h-[94svh] w-full max-w-6xl flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-ink-2 sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -48,8 +48,10 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
           [ esc ]
         </button>
 
+        {/* En el móvil la imagen y el texto se desplazan juntos; en escritorio van lado a lado */}
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain lg:flex-row lg:overflow-hidden">
         {/* Imagen */}
-        <div className="relative min-h-0 flex-1 bg-black lg:min-w-0">
+        <div className="relative shrink-0 bg-black lg:min-h-0 lg:min-w-0 lg:flex-1 lg:shrink">
           <div className={`h-[42svh] overflow-y-auto sm:h-[50svh] lg:h-full lg:max-h-[94svh] ${tall ? "" : "flex items-center"}`}>
               <Image
                 key={shot.src}
@@ -64,7 +66,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
         </div>
 
         {/* Detalles */}
-        <aside className="flex w-full shrink-0 flex-col overflow-y-auto p-6 sm:p-8 lg:w-[360px]">
+        <aside className="flex w-full shrink-0 flex-col p-6 sm:p-8 lg:w-[360px] lg:overflow-y-auto">
           <p className="font-mono text-xs text-violet">{project.kind[lang]}</p>
           <h3 className="mt-2 text-3xl font-semibold text-white">{project.name}</h3>
           {project.award && (
@@ -128,6 +130,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
             )}
           </div>
         </aside>
+        </div>
       </div>
     </div>
   );
