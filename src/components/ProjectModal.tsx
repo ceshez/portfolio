@@ -4,9 +4,11 @@ import Image from "next/image";
 import { Trophy } from "@/components/Trophy";
 import { useEffect, useState } from "react";
 import type { Project } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 export function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
-  const shots = project.shots ?? [{ ...project.image, label: project.name }];
+  const { lang, t } = useLang();
+  const shots = project.shots ?? [{ ...project.image, label: { en: project.name, es: project.name } }];
   const [index, setIndex] = useState(0);
   const shot = shots[index];
 
@@ -52,7 +54,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
               <Image
                 key={shot.src}
                 src={shot.src}
-                alt={`${project.name} — ${shot.label}`}
+                alt={`${project.name} — ${shot.label[lang]}`}
                 width={shot.w}
                 height={shot.h}
                 sizes="(min-width: 1024px) 760px, 100vw"
@@ -63,21 +65,21 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
 
         {/* Detalles */}
         <aside className="flex w-full shrink-0 flex-col overflow-y-auto p-6 sm:p-8 lg:w-[360px]">
-          <p className="font-mono text-xs text-violet">{project.kind}</p>
+          <p className="font-mono text-xs text-violet">{project.kind[lang]}</p>
           <h3 className="mt-2 text-3xl font-semibold text-white">{project.name}</h3>
           {project.award && (
             <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-amber/40 bg-amber/10 px-3 py-1 font-mono text-[11px] text-amber">
               <Trophy className="h-3.5 w-3.5" />
-              {project.award}
+              {project.award[lang]}
             </span>
           )}
           {project.status && (
             <span className="mt-3 inline-flex w-fit items-center gap-2 rounded-full border border-amber/30 bg-amber/10 px-3 py-1 font-mono text-[11px] text-amber">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
-              {project.status}
+              {project.status[lang]}
             </span>
           )}
-          <p className="mt-5 leading-relaxed">{project.description}</p>
+          <p className="mt-5 leading-relaxed">{project.description[lang]}</p>
           <ul className="mt-5 flex flex-wrap gap-2">
             {project.tech.map((t) => (
               <li key={t} className="rounded bg-white/5 px-2.5 py-1 font-mono text-xs text-white/70">
@@ -88,7 +90,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
 
           {shots.length > 1 && (
             <div className="mt-6">
-              <p className="mb-2 font-mono text-xs text-white/40">capturas · usa ← →</p>
+              <p className="mb-2 font-mono text-xs text-white/40">{t.shotsHint}</p>
               <div className="flex flex-wrap gap-2">
                 {shots.map((s, i) => (
                   <button
@@ -100,18 +102,18 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                         : "border-white/10 text-white/60 hover:border-white/30 hover:text-white"
                     }`}
                   >
-                    {s.label}
+                    {s.label[lang]}
                   </button>
                 ))}
               </div>
-              {project.note && <p className="mt-3 font-mono text-[11px] text-white/35">{project.note}</p>}
+              {project.note && <p className="mt-3 font-mono text-[11px] text-white/35">{project.note[lang]}</p>}
             </div>
           )}
 
           <div className="mt-auto flex flex-wrap gap-3 pt-8 font-mono text-sm">
             {project.link && (
               <a href={project.link} target="_blank" rel="noreferrer" className="rounded-md bg-purple px-5 py-2.5 text-white transition hover:bg-violet">
-                Ver demo ↗
+                {t.demo}
               </a>
             )}
             {project.repo && (
@@ -121,7 +123,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
                 rel="noreferrer"
                 className="rounded-md border border-white/20 px-5 py-2.5 text-white transition hover:border-cyan hover:text-cyan"
               >
-                Código ↗
+                {t.code}
               </a>
             )}
           </div>

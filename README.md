@@ -15,7 +15,7 @@ Abre <http://localhost:3000>.
 
 ## Editar el contenido
 
-Todos los textos (proyectos, experiencia, redes, habilidades) están en [`src/lib/data.ts`](src/lib/data.ts).
+Todos los textos (proyectos, experiencia, redes, habilidades) están en [`src/lib/data.ts`](src/lib/data.ts), cada uno en inglés (`en`, idioma principal) y español (`es`). El botón EN / ES del header cambia el idioma y el navegador lo recuerda.
 Las imágenes de los proyectos están en `public/projects` y `public/zyphen`.
 
 ## Despliegue

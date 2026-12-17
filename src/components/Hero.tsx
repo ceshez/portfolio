@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { profile } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 const cubes = [
   { size: 150, top: "12%", left: "18%", rx: -18, ry: 32, delay: "0s", depth: 0.6, spin: 46 },
@@ -29,6 +30,7 @@ function Letters({ text, start }: { text: string; start: number }) {
 
 export function Hero() {
   const scene = useRef<HTMLDivElement>(null);
+  const { lang, t } = useLang();
 
   // Las piezas se mueven siguiendo al mouse y se alejan al hacer scroll.
   useEffect(() => {
@@ -59,7 +61,7 @@ export function Hero() {
   const last = rest.join(" ");
 
   return (
-    <section id="inicio" className="relative flex min-h-svh items-center justify-center overflow-hidden">
+    <section id="home" className="relative flex min-h-svh items-center justify-center overflow-hidden">
       <div
         ref={scene}
         className="scene pointer-events-none absolute inset-0 mx-auto max-w-6xl"
@@ -124,27 +126,27 @@ export function Hero() {
           className="fade-up mt-8 font-mono text-[clamp(0.8rem,2vw,1.15rem)] font-medium uppercase tracking-[0.2em] text-white"
           style={{ animationDelay: "1100ms" }}
         >
-          {profile.role}
+          {profile.role[lang]}
         </p>
         <div className="fade-up mt-12 flex flex-wrap justify-center gap-4 font-mono text-sm" style={{ animationDelay: "1300ms" }}>
-          <a href="#proyectos" className="btn-shine rounded-md bg-cyan px-6 py-3 font-medium text-ink transition hover:bg-white">
-            Ver mi trabajo
+          <a href="#work" className="btn-shine rounded-md bg-cyan px-6 py-3 font-medium text-ink transition hover:bg-white">
+            {t.seeWork}
           </a>
           <a
-            href="#contacto"
+            href="#contact"
             className="rounded-md border border-white/20 px-6 py-3 text-white transition hover:border-cyan hover:text-cyan"
           >
-            Contactarme
+            {t.contactMe}
           </a>
         </div>
       </div>
 
       {/* Botón de scroll: texto que gira alrededor de una flecha */}
       <a
-        href="#habilidades"
+        href="#skills"
         className="fade-up group absolute bottom-6 left-1/2 -translate-x-1/2"
         style={{ animationDelay: "1600ms" }}
-        aria-label="Bajar a habilidades"
+        aria-label={t.scrollLabel}
       >
         <span className="relative grid h-24 w-24 place-items-center">
           <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
@@ -153,7 +155,7 @@ export function Hero() {
             </defs>
             <text className="fill-white/55 font-mono text-[9px] uppercase transition-colors duration-300 group-hover:fill-cyan">
               <textPath href="#scroll-circle" textLength="236" lengthAdjust="spacing">
-                scroll · ver más · scroll · ver más ·
+                {t.scrollRing}
               </textPath>
             </text>
           </svg>

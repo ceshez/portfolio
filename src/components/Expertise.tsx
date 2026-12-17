@@ -1,6 +1,9 @@
+"use client";
+
 import { CodeCard } from "@/components/CodeCard";
 import { Reveal } from "@/components/Reveal";
 import { expertise, profile, stack } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
 const icons: Record<string, React.ReactNode> = {
   frontend: (
@@ -26,11 +29,12 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 export function Expertise() {
+  const { lang, t } = useLang();
   return (
-    <section id="habilidades" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 pb-16 pt-28">
+    <section id="skills" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 pb-16 pt-28">
       <Reveal className="mb-14 text-center">
         <h2 className="mask-title text-[clamp(2.6rem,6vw,4.2rem)] font-semibold leading-none tracking-tight text-white">
-          <span>Lo que hago</span>
+          <span key={lang}>{t.whatIDo}</span>
         </h2>
       </Reveal>
 
@@ -38,7 +42,7 @@ export function Expertise() {
       <div className="relative z-10 grid border border-white/30 bg-ink/70 backdrop-blur-[2px] lg:grid-cols-3">
         {expertise.map((e, i) => (
           <Reveal
-            key={e.title}
+            key={e.icon}
             delay={i * 140}
             className={`group relative border-white/30 p-8 transition-colors duration-500 hover:bg-white/[0.025] sm:p-9 ${
               i < expertise.length - 1 ? "max-lg:border-b lg:border-r" : ""
@@ -57,16 +61,16 @@ export function Expertise() {
               </svg>
               <h3 className="text-2xl font-semibold leading-tight text-white">
                 <span className="marker" style={{ "--c": e.color } as React.CSSProperties}>
-                  {e.title}
+                  {e.title[lang]}
                 </span>
                 <br />
-                {e.subtitle}
+                {e.subtitle[lang]}
               </h3>
             </div>
             <div className="mt-6 font-mono text-[14px] leading-relaxed">
               <span className="text-white/30">{"<h3>"}</span>
               <p className="my-1 ml-3 border-l border-white/20 pl-5 text-white/85 transition-colors duration-500 group-hover:border-l-[color:var(--c)]" style={{ "--c": e.color } as React.CSSProperties}>
-                {e.text}
+                {e.text[lang]}
               </p>
               <span className="text-white/30">{"</h3>"}</span>
             </div>
@@ -83,7 +87,7 @@ export function Expertise() {
       </div>
 
       <Reveal className="mx-auto mt-10 max-w-3xl text-center">
-        <p className="text-lg leading-relaxed text-white/80">{profile.intro}</p>
+        <p className="text-lg leading-relaxed text-white/80">{profile.intro[lang]}</p>
       </Reveal>
 
       {/* Tecnologías en movimiento */}

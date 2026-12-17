@@ -6,41 +6,43 @@ import { Trophy } from "@/components/Trophy";
 import { useCallback, useRef, useState } from "react";
 import { ProjectModal } from "@/components/ProjectModal";
 import { Reveal } from "@/components/Reveal";
-import { categories, projects, workIntro, zyphen, type Category, type Project } from "@/lib/data";
+import { categories, categoryLabel, projects, workIntro, zyphen, type Category, type Project } from "@/lib/data";
+import { useLang } from "@/lib/i18n";
 
-type Filter = "Todos" | Category;
+type Filter = "all" | Category;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Work() {
-  const [filter, setFilter] = useState<Filter>("Todos");
+  const { lang, t } = useLang();
+  const [filter, setFilter] = useState<Filter>("all");
   const [open, setOpen] = useState<Project | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const featured = projects.find((p) => p.id === "zyphen")!;
 
-  const list = filter === "Todos" ? projects : projects.filter((p) => p.categories.includes(filter));
+  const list = filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
   const counts: Record<Filter, number> = {
-    Todos: projects.length,
+    all: projects.length,
     Web: 0,
     Blockchain: 0,
-    IA: 0,
+    AI: 0,
   };
   projects.forEach((p) => p.categories.forEach((c) => counts[c]++));
 
   return (
-    <section id="proyectos" className="relative scroll-mt-16 pb-28 pt-24">
+    <section id="work" className="relative scroll-mt-16 pb-28 pt-24">
       <div className="mx-auto max-w-6xl px-6">
         {/* ---------- Intro + proyecto destacado ---------- */}
         <div className="grid items-center gap-16 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <h2 className="text-[clamp(4rem,10vw,7.5rem)] font-semibold leading-[0.95] tracking-tight text-white">
               <span className="mask-title block">
-                <span>Mi</span>
+                <span key={lang}>{t.myWork[0]}</span>
               </span>
               <span className="mask-title block">
-                <span style={{ transitionDelay: "120ms" }}>Trabajo</span>
+                <span key={lang} style={{ transitionDelay: "120ms" }}>{t.myWork[1]}</span>
               </span>
             </h2>
-            <p className="mt-8 max-w-md font-mono text-[15px] font-medium leading-relaxed text-white">{workIntro}</p>
+            <p className="mt-8 max-w-md font-mono text-[15px] font-medium leading-relaxed text-white">{workIntro[lang]}</p>
           </Reveal>
 
           <Featured onOpen={() => setOpen(featured)} />
@@ -48,8 +50,8 @@ export function Work() {
 
         {/* ---------- Filtros ---------- */}
         <Reveal className="mb-10 mt-28 flex flex-wrap items-baseline gap-x-2 gap-y-3 text-[15px]">
-          <span className="mr-3 text-white/60">Filtrar por</span>
-          {(["Todos", ...categories] as Filter[]).map((f, i, arr) => (
+          <span className="mr-3 text-white/60">{t.filterBy}</span>
+          {(["all", ...categories] as Filter[]).map((f, i, arr) => (
             <span key={f} className="flex items-baseline">
               <button
                 onClick={() => setFilter(f)}
@@ -58,7 +60,7 @@ export function Work() {
                   filter === f ? "text-cyan" : "text-white/75 hover:text-white"
                 }`}
               >
-                {f}
+                {f === "all" ? t.all : categoryLabel[f][lang]}
                 <sup className="ml-0.5 font-mono text-[10px] text-white/50">{pad(counts[f])}</sup>
                 <span
                   className={`absolute -bottom-1 left-0 h-px bg-cyan transition-all duration-300 ${
@@ -91,6 +93,7 @@ export function Work() {
 }
 
 function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => void }) {
+  const { lang, t } = useLang();
   const scrolls = p.image.scroll;
   return (
     <button
@@ -118,18 +121,18 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
         {p.award && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/75 px-3 py-1 font-mono text-[11px] text-amber backdrop-blur">
             <Trophy className="h-3.5 w-3.5" />
-            {p.award}
+            {p.award[lang]}
           </span>
         )}
         {p.status && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-black/70 px-3 py-1 font-mono text-[11px] text-amber backdrop-blur">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
-            {p.status}
+            {p.status[lang]}
           </span>
         )}
         {scrolls && (
           <span className="absolute bottom-4 right-4 rounded-full bg-black/70 max-md:hidden px-3 py-1 font-mono text-[11px] text-white/70 backdrop-blur transition-opacity duration-300 group-hover:opacity-0">
-            pasa el mouse ↓
+            {t.hover}
           </span>
         )}
       </div>
@@ -137,10 +140,10 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
         <h3 className="text-xl font-semibold text-white">{p.name}</h3>
         <div className="relative mt-1 h-6 overflow-hidden text-[15px] font-medium">
           <span className="block text-white/55 transition-transform duration-300 group-hover:-translate-y-full">
-            {p.kind}
+            {p.kind[lang]}
           </span>
           <span className="absolute inset-x-0 top-full flex items-center gap-3 text-white transition-transform duration-300 group-hover:-translate-y-full">
-            Ver proyecto
+            {t.viewProject}
             <span className="h-px w-0 bg-white transition-all delay-150 duration-500 group-hover:w-10" />
           </span>
         </div>
@@ -151,6 +154,7 @@ function ProjectCard({ project: p, onOpen }: { project: Project; onOpen: () => v
 
 function Featured({ onOpen }: { onOpen: () => void }) {
   const box = useRef<HTMLDivElement>(null);
+  const { lang, t } = useLang();
 
   const onMove = (e: React.PointerEvent) => {
     const el = box.current;
@@ -170,7 +174,7 @@ function Featured({ onOpen }: { onOpen: () => void }) {
         {/* Pantalla inclinada */}
         <button
           onClick={onOpen}
-          aria-label="Abrir proyecto Zyphen"
+          aria-label={t.openZyphen}
           className="group relative block w-full transition-transform duration-700 ease-out [transform-style:preserve-3d] hover:[--lift:1]"
           style={{
             transform:
@@ -180,7 +184,7 @@ function Featured({ onOpen }: { onOpen: () => void }) {
           <div className="overflow-hidden rounded-xl border-[6px] border-[#2a2930] bg-black shadow-[30px_40px_80px_-20px_rgba(0,0,0,0.85),0_0_120px_-30px_rgba(139,61,255,0.45)]">
             <Image
               src={zyphen.cover.src}
-              alt="Zyphen — agente trabajando"
+              alt={t.zyphenAlt}
               width={zyphen.cover.w}
               height={zyphen.cover.h}
               sizes="(min-width: 1024px) 620px, 100vw"
@@ -192,7 +196,7 @@ function Featured({ onOpen }: { onOpen: () => void }) {
             className="absolute -bottom-10 -right-3 w-[26%] overflow-hidden rounded-[1.4rem] border-[5px] border-[#111] shadow-[0_30px_60px_-10px_rgba(0,0,0,0.9)] sm:-right-6"
             style={{ transform: "translateZ(60px) rotateZ(-4deg)" }}
           >
-            <Image src={zyphen.mobile.src} alt="Zyphen en el móvil" width={zyphen.mobile.w} height={zyphen.mobile.h} sizes="180px" />
+            <Image src={zyphen.mobile.src} alt={t.zyphenMobileAlt} width={zyphen.mobile.w} height={zyphen.mobile.h} sizes="180px" />
           </div>
         </button>
 
@@ -205,14 +209,14 @@ function Featured({ onOpen }: { onOpen: () => void }) {
             </svg>
           </Reveal>
           <div>
-            <p className="text-xl font-medium text-white">Proyecto destacado</p>
+            <p className="text-xl font-medium text-white">{t.featured}</p>
             <p className="mt-1 font-mono text-3xl font-bold text-white">Zyphen</p>
-            <p className="mt-2 max-w-xs text-sm">{zyphen.tagline}</p>
+            <p className="mt-2 max-w-xs text-sm">{zyphen.tagline[lang]}</p>
             <button
               onClick={onOpen}
               className="btn-shine mt-5 rounded-sm bg-purple px-5 py-2.5 font-mono text-sm font-medium text-white transition hover:bg-violet"
             >
-              Ver proyecto
+              {t.viewProject}
             </button>
           </div>
         </div>

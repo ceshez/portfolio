@@ -15,20 +15,21 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Carlos Sánchez — Desarrollador Web",
+  title: "Carlos Sánchez — Web Developer",
   description:
-    "Portfolio de Carlos Sánchez, desarrollador web frontend y full stack en Costa Rica. Creando Zyphen, automatizaciones con IA para negocios.",
+    "Portfolio of Carlos Sánchez, frontend and full stack web developer from Costa Rica. Building Zyphen, AI automations for businesses.",
   openGraph: {
-    title: "Carlos Sánchez — Desarrollador Web",
-    description: "Desarrollador web frontend y full stack. Creando Zyphen.",
+    title: "Carlos Sánchez — Web Developer",
+    description: "Frontend and full stack web developer. Building Zyphen.",
     type: "website",
-    locale: "es_CR",
+    locale: "en_US",
+    alternateLocale: ["es_CR"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${poppins.variable} ${mono.variable} antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${mono.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );
